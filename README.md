@@ -43,18 +43,18 @@ Containers provide a lightweight and consistent execution environment by abstrac
 
 `docker images` or `docker image ls` lists out all the images that have been created.
 
-> ![Output Image](image1.png)<br>
+> ![Output Image](images/image1.png)<br>
 > **Listing all the images in the system using `docker image ls`**<br>
 ---
 
 `docker ps` lists out all the containers that are currently running
 
-> ![Output Image](image3.png)<br>
+> ![Output Image](images/image3.png)<br>
 > **Listing all the running containers in the system using `docker ps`**<br>
 
 `docker ps -a` lists out all the containers that have ever been created; also lists all the containers that are not currently running, and when they were stopped/exited
 
-> ![Output Image](image4.png)<br>
+> ![Output Image](images/image4.png)<br>
 > **Listing all the running containers in the system using `docker ps`**<br>
 
 
@@ -73,7 +73,7 @@ Containers provide a lightweight and consistent execution environment by abstrac
 3. `-d` This option means that the container runs in the detached mode, i.e., it runs in the background
 4. `-e NGINX_HOST=vunet.local` The option `-e` lets us set the environment variable in that container
 
-> ![Output Image](image2.png)<br>
+> ![Output Image](images/image2.png)<br>
 > **Output of the command**<br>
 
 
@@ -81,7 +81,7 @@ Containers provide a lightweight and consistent execution environment by abstrac
 ### Get the list of all running containers and stop and remove the `nginx` container
 1. Getting the list of all running containers:  `docker ps`
 
-    > ![Output Image](image5.png)<br>
+    > ![Output Image](images/image5.png)<br>
     > **Listing out all the running containers**<br>
 
 2. Stopping the `nginx` container
@@ -90,7 +90,7 @@ Containers provide a lightweight and consistent execution environment by abstrac
 
     `docker stop 7e931deaaa9c`
 
-    > ![Output Image](image6.png)<br>
+    > ![Output Image](images/image6.png)<br>
     > **Stopping the `nginx` container and confirming the same with `docker ps -a`**<br>
 
 
@@ -101,7 +101,7 @@ Containers provide a lightweight and consistent execution environment by abstrac
     `docker rm 7e931deaaa9c`
 
     
-    > ![Output Image](image7.png)<br>
+    > ![Output Image](images/image7.png)<br>
     > **Output of `docker rm`**<br>
 
 ## Question 5
@@ -111,7 +111,7 @@ Containers provide a lightweight and consistent execution environment by abstrac
 * `docker volume ls` lists all the volumes present in the system
 
     
-    > ![Output Image](image8.png)<br>
+    > ![Output Image](images/image8.png)<br>
     > **Creating a new volume**<br>
 
 2. Run the `nginx` image and create a container and mount it on the `/etc/` folder
@@ -122,24 +122,24 @@ Containers provide a lightweight and consistent execution environment by abstrac
 * `docker inspect <containerID>`
     * Checks if the container is running properly
 
-        > ![Output Image](image9.png)<br>
+        > ![Output Image](images/image9.png)<br>
         > **Running the image and mounting on the `/etc/` folder**<br>
     * Gives details of the volume on which the container is mounted on
 
-        > ![Output Image](image12.png)<br>
+        > ![Output Image](images/image12.png)<br>
         > **'Mounts' gives the IP Address of the container**
         
 
     * Fetches the IP address of the running container
 
-        > ![Output Image](image11.png)<br>
+        > ![Output Image](images/image11.png)<br>
         > **'Networks' gives the IP Address of the container**
 
 
 * Verify if the container is running properly 
     * Using the IP address obtained from above, we can verify the proper running of the container on our browser
 
-        > ![Output Image](image10.png)<br>
+        > ![Output Image](images/image10.png)<br>
         > **Verifying the `nginx` container**<br>
 
 
@@ -147,13 +147,13 @@ Containers provide a lightweight and consistent execution environment by abstrac
 ### Stop and remove the `nginx` container and remove the volume `vunet`
 1. Stop the `nginx` container: `docker stop <containerID>`
 
-    > ![Output Image](image13.png)<br>
+    > ![Output Image](images/image13.png)<br>
     > **Stopping the `nginx` container and verifying the same**<br>
 2. Remove the `nginx` container: `docker rm <containerID>`
-    > ![Output Image](image14.png)<br>
+    > ![Output Image](images/image14.png)<br>
     > **Removing the `nginx` container and verifying the same**<br>
 3. Remove the `vunet` volume: `docker volume rm <volume_name>`
-    > ![Output Image](image15.png)<br>
+    > ![Output Image](images/image15.png)<br>
     > **Removing the `vunet` volume and verifying the same**<br>
 
 
@@ -178,18 +178,18 @@ Containers provide a lightweight and consistent execution environment by abstrac
 
 
 1. Create the python script named `server.py`
-    > ![Output Image](image16.png)<br>
+    > ![Output Image](images/image16.png)<br>
     > **Created, changed permissions and viewed contents of `server.py`**<br>
 
 2. Create the Dockerfile named `Dockerfile-server`
 * In the Dockerfile, the entrypoint has been run as the 
-    > ![Output Image](image17.png)<br>
+    > ![Output Image](images/image17.png)<br>
     > **Created, changed permissions and viewed contents of `Dockerfile-server`**<br>
 3. Build the Dockerfile as an image
-    > ![Output Image](image18.png)<br>
+    > ![Output Image](images/image18.png)<br>
     > **Build the Dockerfile as a Docker image `python-server`**<br>
 
-    > ![Output Image](image19.png)<br>
+    > ![Output Image](images/image19.png)<br>
     > **Verify that the image has been created**<br>
 
 
@@ -199,16 +199,16 @@ Containers provide a lightweight and consistent execution environment by abstrac
 
 Run the image and create a container instance of the `python-server` image
 * The `docker run` command creates a container instance from a Docker Image
-    > ![Output Image](image20.png)<br>
+    > ![Output Image](images/image20.png)<br>
     > **Runing the image and create a container instance of the `python-server` image**<br>
 
 ## Question 9
 ### Check if the container is running and has the python process running
 1. To check if the container is running, we can use the `docker ps` command to list all the active containers
-    > ![Output Image](image21.png)<br>
+    > ![Output Image](images/image21.png)<br>
     > **Checking if the created container is running**<br>
 2. To check if the python process is running, we can execute the python script using the `curl` command to view the output on the terminal screen
-    > ![Output Image](image22.png)<br>
+    > ![Output Image](images/image22.png)<br>
     > **Test if the python process is running using the `curl` command**<br>
 
 
@@ -229,7 +229,7 @@ Docker networks serve as the communication backbone for containerized environmen
 
 * To create a new docker network, we use the command `docker network create <networkName>`
 * To further verify if the network has been created properly, we use `docker network ls` 
-    > ![Output Image](image23.png)<br>
+    > ![Output Image](images/image23.png)<br>
     > **Creating a new network and verifying the same**<br>
 
 
@@ -238,9 +238,9 @@ Docker networks serve as the communication backbone for containerized environmen
 * `docker run -d --name nginx1 --network vunet nginx`
     * In the `docker run` command, the `--network` option allows us to run the container on a particular network
     * It allows us to create multiple containers on the same network, thereby creating a cluter
-    > ![Output Image](image25.png)<br>
+    > ![Output Image](images/image25.png)<br>
     > **Creating a new cluster**<br>
 
 * Verify if the cluster is running on the network
-    > ![Output Image](image24.png)<br>
+    > ![Output Image](images/image24.png)<br>
     > **Verifying the containers running on the network**<br>
